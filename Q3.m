@@ -39,7 +39,7 @@ for j = [1.8, 2, 2.2]
     plot(time, expected_sqare_solution, "LineWidth",2)
 end
 xlim([0, T])
-ylim([0, 250])
+ylim([0, 50])
 set(gca, "fontsize", 24)
 
 xlabel('$t$', "Interpreter","latex")
