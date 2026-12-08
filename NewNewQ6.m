@@ -56,7 +56,7 @@ for seed = 1:num_seed
         T1 = T;
         if plotted == 0 && min(X1) < -0.5 && min(X1) > -1
             plotted = 1
-            plot(T1, X1, "LineWidth",0.5,"Color",op_cols(c_index, :))
+            plot(T1, X1, "LineWidth",0.5,"Color",op_cols(c_index, :));
         end
         if c_index == 1
             path_blue(seed, :) = X1;
@@ -69,27 +69,27 @@ end
 average_blue = sum(path_blue)./num_seed
 average_red = sum(path_red)./num_seed
 
-% a = []
-% for c_index = 1:2
-%     rng(s)
-%     c = cs(c_index);
-%     f = @(x)(x-x.^3);
-%     g = @(x)(c*x);
-%     X_plus = zeros(size(T));
-%     X_plus(1) = init;
-% 
-%     X_t_plus = X_plus(1);
-%     for t = 2:max(size(T))
-%         X_t_plus = X_t_plus + f(X_t_plus)*dT + g(X_t_plus)*sqrt(dT)*randn(1);
-%         X_plus(t) = X_t_plus;
-%     end
-%     X1 = X_plus;
-%     T1 = T;
-%     a(c_index) = plot(T1, X1, "LineWidth",1.3,"Color",cols(c_index, :), "displayname", "c = " + cs(c_index));
-% end
+a = []
+for c_index = 1:2
+    rng(s)
+    c = cs(c_index);
+    f = @(x)(x-x.^3);
+    g = @(x)(c*x);
+    X_plus = zeros(size(T));
+    X_plus(1) = init;
 
-m1 = plot(T, average_blue, "--", "LineWidth",1.5, "Color", "black")
-m2 = plot(T, average_red, "--", "LineWidth",1.5, "Color", "black")
+    X_t_plus = X_plus(1);
+    for t = 2:max(size(T))
+        X_t_plus = X_t_plus + f(X_t_plus)*dT + g(X_t_plus)*sqrt(dT)*randn(1);
+        X_plus(t) = X_t_plus;
+    end
+    X1 = X_plus;
+    T1 = T;
+    a(c_index) = plot(T1, X1, "LineWidth",1.3,"Color",cols(c_index, :), "displayname", "c = " + cs(c_index));
+end
+
+m1 = plot(T, average_blue, "--", "LineWidth",1.5, "Color", "black");
+m2 = plot(T, average_red, "--", "LineWidth",1.5, "Color", "black");
 
 %f= gcf;
 %f.Position = [0, 0, 800, 200];
