@@ -56,3 +56,4 @@ end
 %f.Position = [0, 0, 800, 200];
 legend("$c=0","", "", "","$c=$" + cs(1), "$c=$" + cs(2), "$c=$" + cs(3), "Interpreter","Latex", "Numcolumns", 4)
 
+$
